@@ -840,7 +840,7 @@
   <!-- ═══════════════════ GİZLİLİK ═══════════════════ -->
 <div class="doc" id="gizlilik">
     <h1>Dirayz Gizlilik Politikası</h1>
-    <p class="tarih">Son güncelleme: 10.12.2026</p>
+    <p class="tarih">Son güncelleme: 12.12.2026</p>
 
     <p>Bu Gizlilik Politikası, Dirayz mobil uygulamasını ("Uygulama", "Dirayz") kullandığınızda kişisel verilerinizin nasıl toplandığını, kullanıldığını, saklandığını ve korunduğunu açıklar. Dirayz'ı kullanarak bu politikada açıklanan uygulamaları kabul etmiş olursunuz.</p>
 
@@ -887,13 +887,15 @@
 
     <hr />
     <h2>2. Fotoğraflar nerede saklanıyor?</h2>
-    <p>İki farklı durum var; ikisini de açıkça belirtiyoruz.</p>
+    <p>Üç farklı durum var; üçünü de açıkça belirtiyoruz.</p>
 
     <div class="kutu">
       <p><strong>Soru Defteri fotoğrafları — hesabınızla birlikte saklanır.</strong> Soru Defteri'ne eklediğiniz fotoğraflar önce telefonunuza kaydedilir, ardından hesabınıza bağlı olarak Google Firebase Storage üzerinde saklanır; böylece telefon değiştirdiğinizde de yeni cihazınızda görünür. Fotoğraflarınızı yalnızca siz görürsünüz; denetmenleriniz ve diğer kullanıcılar göremez. Yeni bir cihaza indirme, yalnızca size verilen ve 15 dakika geçerli bir bağlantıyla yapılır. Soruyu sildiğinizde fotoğrafı, hesabınızı sildiğinizde bütün fotoğraflarınız silinir.</p>
     </div>
 
     <p><strong>Etüt panosu fotoğrafları — sunucuda saklanır.</strong> Etüt panosuna gönderdiğiniz fotoğraflar Google Firebase Storage üzerinde tutulur ve panoyu gören diğer öğrenciler tarafından görülebilir. Bu fotoğraflar gönderilmeden önce otomatik içerik denetiminden (Google Cloud Vision) geçirilir. Etüt mesajları ve fotoğrafları <strong>15 gün</strong> sonra otomatik olarak silinir.</p>
+
+    <p><strong>Profil fotoğrafı — isteğe bağlı, diğer kullanıcılara görünür.</strong> Dilerseniz galerinizden bir profil fotoğrafı seçebilirsiniz. Fotoğraf kare kırpılır, en çok 512 piksele küçültülür ve konum dahil bütün fotoğraf bilgileri (EXIF) silinerek hesabınıza bağlı olarak Google Firebase Storage üzerinde saklanır. Yayınlanmadan önce otomatik içerik denetiminden (Google Cloud Vision) geçirilir; şüpheli bulunan fotoğrafı moderatörlerimiz inceler ve onaylanana dek yalnızca siz görürsünüz; uygunsuz bulunan fotoğraf saklanmaz. Yayındaki fotoğrafınız uygulamada hesabıyla giriş yapmış diğer kullanıcılara görünür. 15 yaşından küçük kullanıcılar profil fotoğrafı yükleyemez. Fotoğrafınızı istediğiniz zaman kaldırabilirsiniz; kaldırdığınızda ya da hesabınızı sildiğinizde fotoğraf sunucumuzdan silinir. Diğer kullanıcılar uygunsuz buldukları fotoğrafı bize bildirebilir.</p>
 
     <p><strong>Yapay zekâya çözdürme.</strong> Bir soruyu çözdürdüğünüzde sorunun fotoğrafı ya da metni ve ders adı, yalnızca çözümün üretilmesi amacıyla <strong>OpenAI</strong>'a (OpenAI, L.L.C., ABD) iletilir; Soru Defteri'ne kaydetmediğiniz sürece tarafımızca saklanmaz. OpenAI bu verileri model eğitiminde kullanmaz; yalnızca kötüye kullanımı denetlemek için en fazla 30 gün tutabilir. Bu aktarım, uygulama içinde açık izninizi verdikten sonra yapılır (bkz. 6. bölüm).</p>
 
@@ -917,7 +919,7 @@
       <li><strong>Google Firebase</strong> (Google LLC): Kimlik doğrulama, veritabanı, dosya depolama (Soru Defteri ve Etüt fotoğrafları)</li>
       <li><strong>Google ile giriş</strong> (Google LLC) ve <strong>Apple ile giriş</strong> (Apple Inc.): Bu yöntemlerle giriş yapmayı seçerseniz kimliğinizin doğrulanması (Apple ile giriş Android'de de sunulur; Apple'ın giriş sayfası tarayıcıda açılır)</li>
       <li><strong>OpenAI</strong> (OpenAI, L.L.C., ABD): Yapay zekâ koç ve soru çözme özelliği; programa eklenen YouTube video başlıklarının konulara eşleştirilmesi</li>
-      <li><strong>Google Cloud Vision</strong> (Google LLC): Etüt panosuna gönderilen fotoğrafların otomatik içerik denetimi</li>
+      <li><strong>Google Cloud Vision</strong> (Google LLC): Etüt panosuna gönderilen fotoğrafların ve profil fotoğraflarının otomatik içerik denetimi</li>
       <li><strong>YouTube API Hizmetleri</strong> (Google LLC): Programa eklediğiniz herkese açık oynatma listelerindeki video başlıklarının ve sürelerinin alınması</li>
       <li><strong>Firebase App Check</strong> (Google LLC), <strong>Google Play Integrity</strong> (Android) ve <strong>Apple App Attest</strong> (iPhone/iPad): Uygulamanın ve cihazın gerçek ve değiştirilmemiş olduğunun doğrulanması</li>
       <li><strong>Android Credential Manager ve cihaz yedeği</strong> (Google LLC): Android'de Google ile giriş penceresi ve yeni telefona geçişte geri yükleme anahtarının uçtan uca şifreli cihaz yedeğiyle taşınması. Anahtarın gizli yarısını Google okuyamaz.</li>
@@ -938,7 +940,7 @@
       <li><strong>Google ile giriş / Apple ile giriş</strong> — yalnızca bu yöntemle giriş yaparsanız: e-posta adresiniz ve oturum kimliğiniz. Şifrenizi biz görmeyiz.</li>
       <li><strong>OpenAI (ABD)</strong> — yalnızca yapay zekâ koç ve soru çözdürme özelliklerini kullandığınızda ve uygulama içinde bunun için ayrıca açık izin verdikten sonra: koçunuza yazdıklarınız ve sohbet geçmişiniz; adınız, sınav ve hedef bilgileriniz, sınav düzeyiniz, şehriniz, koç ayarlarınız; çalışma özetiniz (bugünkü, son 7 günlük ve ömür boyu toplam çalışma süreniz, son 7 günün ders ders süresi, son çalıştığınız gün, sınav tarihiniz ve kalan gün sayısı, program ilerlemeniz ve bugünkü görevleriniz, deneme netleriniz ve son denemenin ders ders netleri, size gönderilen hatırlatma bildirimleri); Soru Defteri özetiniz (soru sayısı, en çok yanlış olan dersler, bugün bekleyen tekrar sayısı); çözdürdüğünüz sorunun fotoğrafı ya da metni. Koç yanıt veremediğinde mesajınız ayrıca kendine zarar riski açısından OpenAI'ın içerik denetimi hizmetinden geçirilir. Yalnızca yanıt üretilirken iletilir ve model eğitiminde kullanılmaz; OpenAI yalnızca kötüye kullanımı denetlemek için en fazla 30 gün tutabilir. 18 yaşından küçük kullanıcılar bu izni yalnızca veli/vasi onayını uygulama içinde beyan ederek verebilir. Ayrıca programa YouTube oynatma listesi eklediğinizde listedeki herkese açık video başlıkları, konulara eşleştirilmesi için OpenAI'a gönderilir; bu gönderimde sizinle ilgili hiçbir bilgi (ad, hesap, çalışma verisi) yer almaz. Hesapsız (misafir) kullanımda bu eşleştirme yapay zekâ kullanılmadan yapılır.</li>
       <li><strong>YouTube API Hizmetleri</strong> — yalnızca programa oynatma listesi eklediğinizde listenin kimliği; video başlıklarını ve sürelerini almak için. Hakkınızda bilgi gönderilmez.</li>
-      <li><strong>Google Cloud Vision</strong> — yalnızca Etüt panosuna gönderilen fotoğraflar, otomatik içerik denetimi için.</li>
+      <li><strong>Google Cloud Vision</strong> — yalnızca Etüt panosuna gönderilen fotoğraflar ve profil fotoğrafları, otomatik içerik denetimi için.</li>
       <li><strong>Firebase App Check / Google Play Integrity / Apple App Attest</strong> — uygulamanın ve cihazın doğrulanması için gereken teknik bilgi; kötüye kullanımı önlemek için. Hesap ve çalışma verileriniz gönderilmez.</li>
       <li><strong>Sentry</strong> (veriler AB'de, Almanya'da tutulur) — yalnızca uygulama bir hatayla karşılaştığında: cihaz modeli, işletim sistemi ve uygulama sürümü ile hatanın teknik ayrıntıları. Hatayı bulup düzeltmek için kullanılır.</li>
       <li><strong>Expo</strong> — bildirim gönderilebilmesi için cihazınıza ait anonim bildirim adresi (push token); uygulama güncellemesi indirilebilmesi için uygulamanın bu telefondaki kurulumuna özel rastgele bir kimlik, telefon türü ve uygulama sürümü.</li>
@@ -1011,7 +1013,7 @@
 
     <hr />
     <h2>8. İçerik güvenliği</h2>
-    <p>Kullanıcıların birbirini görebildiği alanlarda (ad-soyad, tanıtım metni, sınıf adları, Etüt mesajları) otomatik içerik denetimi uygulanır: küfür, hakaret, telefon numarası, sosyal medya hesabı ve bağlantı paylaşımı engellenir. Etüt panosundaki fotoğraflar ayrıca Google Cloud Vision ile otomatik denetimden geçer. Kullanıcılar uygunsuz içerikleri şikâyet edebilir ve istedikleri kişiyi engelleyebilir.</p>
+    <p>Kullanıcıların birbirini görebildiği alanlarda (ad-soyad, tanıtım metni, sınıf adları, Etüt mesajları) otomatik içerik denetimi uygulanır: küfür, hakaret, telefon numarası, sosyal medya hesabı ve bağlantı paylaşımı engellenir. Etüt panosundaki fotoğraflar ve profil fotoğrafları ayrıca Google Cloud Vision ile otomatik denetimden geçer. Kullanıcılar uygunsuz içerikleri ve profil fotoğraflarını şikâyet edebilir ve istedikleri kişiyi engelleyebilir.</p>
     <p>Moderasyon kararlarının denetlenebilmesi ve olası hukuki taleplerin karşılanabilmesi için, kaldırılan Etüt içerikleri sınırlı bir moderasyon arşivinde <strong>1 yıl</strong> tutulur. Bu arşive yalnızca yetkili moderasyon erişebilir; panoda görünmez.</p>
 
     <hr />
@@ -1282,7 +1284,7 @@
   <!-- ═══════════════════ KVKK ═══════════════════ -->
 <div class="doc" id="kvkk">
     <h1>Dirayz KVKK Aydınlatma Metni</h1>
-    <p class="tarih">6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında · Son güncelleme: 10.12.2026</p>
+    <p class="tarih">6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında · Son güncelleme: 12.12.2026</p>
 
     <p>Bu Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, Dirayz mobil uygulaması ("Uygulama", "Dirayz") tarafından kişisel verilerinizin işlenmesine ilişkin olarak sizi bilgilendirmek amacıyla hazırlanmıştır.</p>
 
@@ -1348,7 +1350,7 @@
       <li><strong>Firebase App Check (Google LLC), Google Play Integrity ve Apple App Attest:</strong> Uygulamanın ve cihazın doğrulanması için gereken teknik bilgi — kötüye kullanımın önlenmesi için; hesap ve çalışma verileriniz gönderilmez.</li>
       <li><strong>Google ile giriş (Google LLC) ve Apple ile giriş (Apple Inc.):</strong> Yalnızca bu yöntemle giriş yaparsanız e-posta adresiniz ve oturum kimliğiniz — kimlik doğrulama için. Şifrenizi biz görmeyiz.</li>
       <li><strong>OpenAI, L.L.C. (ABD):</strong> Koçunuza yazdıklarınız ve sohbet geçmişiniz; adınız, sınav ve hedef bilgileriniz, sınav düzeyiniz, şehriniz, koç ayarlarınız; çalışma özetiniz (bugünkü, son 7 günlük ve ömür boyu toplam çalışma süreniz, son 7 günün ders ders süresi, son çalıştığınız gün, sınav tarihiniz ve kalan gün sayısı, program ilerlemeniz ve bugünkü görevleriniz, deneme netleriniz ve son denemenin ders ders netleri, size gönderilen hatırlatma bildirimleri); Soru Defteri özetiniz (soru sayısı, en çok yanlış olan dersler, bugün bekleyen tekrar sayısı); çözdürdüğünüz sorunun fotoğrafı ya da metni; koç yanıt veremediğinde mesajınız ayrıca kendine zarar riski açısından OpenAI'ın içerik denetimi hizmetinden geçirilir — yalnızca bu iki özelliği kullandığınızda, uygulama içinde bunun için ayrıca açık izin verdikten sonra ve yalnızca yanıt üretilirken OpenAI'a iletilir ve model eğitiminde kullanılmaz; OpenAI yalnızca kötüye kullanımı denetlemek için en fazla 30 gün tutabilir. 18 yaşından küçük kullanıcılar bu izni yalnızca veli/vasi onayını uygulama içinde beyan ederek verebilir. Koç sohbet geçmişiniz, size kesintisiz hizmet sunabilmek için Dirayz hesabınızda saklanır; çözdürdüğünüz sorular ise siz Soru Defteri'ne kaydetmedikçe saklanmaz. Bu izni uygulamada <em>Ayarlar → Daha Fazlası → Yapay zekâ izni</em> bölümünden geri alabilirsiniz. Programa YouTube oynatma listesi eklediğinizde listedeki herkese açık video başlıkları da konulara eşleştirilmek üzere OpenAI'a gönderilir; bu gönderimde sizinle ilgili bilgi yer almaz.</li>
-      <li><strong>Google Cloud Vision (Google LLC):</strong> Etüt panosuna gönderilen fotoğraflar — yalnızca otomatik içerik denetimi için.</li>
+      <li><strong>Google Cloud Vision (Google LLC):</strong> Etüt panosuna gönderilen fotoğraflar ve profil fotoğrafları — yalnızca otomatik içerik denetimi için.</li>
       <li><strong>Sentry (Functional Software, Inc., ABD; veriler AB'de, Almanya'da tutulur):</strong> Hata anında cihaz modeli, işletim sistemi, uygulama sürümü ve hatanın teknik ayrıntıları — hataların tespiti ve giderilmesi için.</li>
       <li><strong>Expo (650 Industries, Inc., ABD):</strong> Cihazınıza ait anonim bildirim adresi — anlık bildirimlerin iletilmesi için; kuruluma özel rastgele kimlik, telefon türü ve uygulama sürümü — uygulama güncellemelerinin indirilmesi için.</li>
       <li><strong>Railway Corp. (ABD):</strong> Uygulamanın sunucuya gönderdiği istekler — sunucu barındırma için.</li>
