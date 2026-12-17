@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dirayz</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1C34">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230B1C34'/%3E%3Crect x='8' y='20' width='5' height='8' rx='1.5' fill='%23F8A01D'/%3E%3Crect x='15.5' y='14' width='5' height='14' rx='1.5' fill='%23F8A01D'/%3E%3Crect x='23' y='8' width='5' height='20' rx='1.5' fill='%23F8A01D'/%3E%3C/svg%3E">
+<!--
+  YAPIM-6 İŞ 3 (15 Aralık 2026): sınıf davet bağlantısı https://dirayz.com/s/KOD.
+  GitHub Pages /s/KOD için dosya bulamaz ve bu sayfayı verir. Uygulama yüklüyse
+  telefon bağlantıyı zaten uygulamada açar (iPhone: .well-known/apple-app-site-association,
+  Android: .well-known/assetlinks.json); buraya gelindiyse:
+   - Android: uygulama varsa açılır (derecelab://s/KOD), yoksa Google Play.
+   - iPhone: App Store; "Uygulamada aç" düğmesi derecelab://s/KOD.
+   - Bilgisayar: iki mağaza düğmesi.
+  /s/ dışındaki her bulunamayan adres: "Sayfa bulunamadı".
+  Kaynağı ana depoda (docs/site/404.html); tests/sinif-davet.mjs sınar.
+-->
+<style>
+  :root {
+    --lacivert: #0B1C34;
+    --lacivert-acik: #16335A;
+    --amber: #F8A01D;
+    --acik-metin: #B8C3D6;
+    --font: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { background: var(--lacivert); }
+  body {
+    font-family: var(--font);
+    background: var(--lacivert);
+    color: #fff;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 16px;
+  }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  .marka {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 22px; letter-spacing: 0.14em; color: #fff; text-decoration: none;
+  }
+  .marka svg { width: 32px; height: 32px; }
+  h1 { margin-top: 32px; font-size: clamp(28px, 8vw, 36px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+  .cizgi-amber { width: 72px; height: 8px; border-radius: 4px; background: var(--amber); margin: 20px auto 22px; }
+  .durum { font-size: 18px; color: var(--acik-metin); }
+  .grup { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 28px; }
+  .dugme {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; max-width: 300px; min-height: 56px; padding: 10px 18px; border-radius: 14px;
+    background: #fff; color: var(--lacivert); text-decoration: none; font-size: 18px; font-weight: 700;
+  }
+  .dugme.ikincil { background: var(--lacivert-acik); color: #fff; }
+  .geri { display: inline-block; margin-top: 32px; font-size: 15px; font-weight: 500; color: var(--acik-metin); }
+  .geri:hover { color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <a class="marka" href="/" aria-label="Dirayz ana sayfa"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#F8A01D"></rect><rect x="8" y="20" width="5" height="8" rx="1.5" fill="#0B1C34"></rect><rect x="15.5" y="14" width="5" height="14" rx="1.5" fill="#0B1C34"></rect><rect x="23" y="8" width="5" height="20" rx="1.5" fill="#0B1C34"></rect></svg>DIRAYZ</a>
+  <h1 id="baslik">Sayfa bulunamadı</h1>
+  <div class="cizgi-amber"></div>
+  <p class="durum" id="durum">Aradığın sayfa burada değil.</p>
+  <div class="grup" id="davet" hidden>
+    <a class="dugme" id="uygulama" href="/">Uygulamada aç</a>
+    <a class="dugme ikincil" id="apple" href="https://apps.apple.com/tr/app/id6815436081">App Store</a>
+    <a class="dugme ikincil" id="play" href="https://play.google.com/store/apps/details?id=com.derecelab.app">Google Play</a>
+  </div>
+  <a class="geri" href="/">Ana sayfaya dön</a>
+</main>
+<script>
+  (function () {
+    var APPLE = "https://apps.apple.com/tr/app/id6815436081";
+    var PLAY = "https://play.google.com/store/apps/details?id=com.derecelab.app";
+    // Sınıf kodu: 6 karakter, karışmayan harf ve rakam (sunucunun alfabesi).
+    var m = /^\/s\/([ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6})\/?$/.exec(
+      String(window.location.pathname || "").toUpperCase().replace(/^\/S\//, "/s/")
+    );
+    if (!m) return;
+    var kod = m[1];
+    var ua = navigator.userAgent || "";
+    var android = /Android/i.test(ua);
+    var ios = !android && (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1));
+    var uygulamaAdresi = "derecelab://s/" + kod;
+    // Android: uygulama yüklüyse açar, değilse Google Play'e döner.
+    var androidAdresi = "intent://s/" + kod + "#Intent;scheme=derecelab;package=com.derecelab.app;S.browser_fallback_url=" +
+      encodeURIComponent(PLAY) + ";end";
+
+    document.title = "Dirayz'da sınıfa katıl";
+    document.getElementById("baslik").textContent = "Dirayz'da sınıfa katıl";
+    document.getElementById("davet").hidden = false;
+    var durum = document.getElementById("durum");
+    var uygulama = document.getElementById("uygulama");
+    var apple = document.getElementById("apple");
+    var play = document.getElementById("play");
+
+    function geriGelindiMi() {
+      try {
+        var g = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        if (g && g.type) return g.type === "back_forward";
+        if (window.performance && performance.navigation) return performance.navigation.type === 2;
+      } catch (e) { /* bilinmiyor */ }
+      return false;
+    }
+    function yonlendir(adres) {
+      if (!geriGelindiMi()) window.location.href = adres;
+    }
+
+    if (android) {
+      apple.hidden = true;
+      uygulama.href = androidAdresi;
+      play.href = PLAY;
+      durum.textContent = "Dirayz açılıyor. Yüklü değilse Google Play'e gideceksin.";
+      yonlendir(androidAdresi);
+    } else if (ios) {
+      play.hidden = true;
+      uygulama.href = uygulamaAdresi;
+      durum.textContent = "Dirayz yüklü değilse App Store'dan indir, sonra bağlantıya yeniden dokun.";
+      yonlendir(APPLE);
+    } else {
+      uygulama.hidden = true;
+      durum.textContent = "Sınıfa katılmak için Dirayz'ı telefonuna indir, sonra bağlantıyı telefonda aç.";
+    }
+  })();
+</script>
+</body>
+</html>

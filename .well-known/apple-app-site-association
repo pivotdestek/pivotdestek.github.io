@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["773N2M6LQ8.com.derecelab.app"],
+        "components": [
+          {
+            "/": "/s/*",
+            "comment": "Sinif davet baglantisi (YAPIM-6)"
+          }
+        ]
+      }
+    ]
+  }
+}
