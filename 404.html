@@ -15,7 +15,9 @@
    - Android: uygulama varsa açılır (derecelab://s/KOD), yoksa Google Play.
    - iPhone: App Store; "Uygulamada aç" düğmesi derecelab://s/KOD.
    - Bilgisayar: iki mağaza düğmesi.
-  /s/ dışındaki her bulunamayan adres: "Sayfa bulunamadı".
+  BULUT-2 (29 Aralık 2026): paylaşılan program https://dirayz.com/s/p/KOD aynı akışla
+  (derecelab://s/p/KOD); yalnız başlık ve yazı farklı.
+  Öteki her bulunamayan adres: "Sayfa bulunamadı".
   Kaynağı ana depoda (docs/site/404.html); tests/sinif-davet.mjs sınar.
 -->
 <style>
@@ -79,11 +81,16 @@
     var APPLE = "https://apps.apple.com/tr/app/id6815436081";
     var PLAY = "https://play.google.com/store/apps/details?id=com.derecelab.app";
     // Sınıf kodu: 6 karakter, karışmayan harf ve rakam (sunucunun alfabesi).
+    var yol = String(window.location.pathname || "");
     var m = /^\/s\/([ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6})\/?$/.exec(
-      String(window.location.pathname || "").toUpperCase().replace(/^\/S\//, "/s/")
+      yol.toUpperCase().replace(/^\/S\//, "/s/")
     );
-    if (!m) return;
-    var kod = m[1];
+    // Paylaşılan program: /s/p/KOD (6 karakter ya da okunur kod: a–z, 0–9, tire, 3–24).
+    var p = m ? null : /^\/s\/p\/([a-z0-9-]{3,24})\/?$/i.exec(yol);
+    if (!m && !p) return;
+    var kod = m ? m[1] : "p/" + p[1];
+    var baslik = p ? "Arkadaşın sana programını gönderdi" : "Dirayz'da sınıfa katıl";
+    var programYazisi = "Dirayz'ı indir, sonra bu bağlantıya yeniden dokun.";
     var ua = navigator.userAgent || "";
     var android = /Android/i.test(ua);
     var ios = !android && (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1));
@@ -92,8 +99,8 @@
     var androidAdresi = "intent://s/" + kod + "#Intent;scheme=derecelab;package=com.derecelab.app;S.browser_fallback_url=" +
       encodeURIComponent(PLAY) + ";end";
 
-    document.title = "Dirayz'da sınıfa katıl";
-    document.getElementById("baslik").textContent = "Dirayz'da sınıfa katıl";
+    document.title = baslik;
+    document.getElementById("baslik").textContent = baslik;
     document.getElementById("davet").hidden = false;
     var durum = document.getElementById("durum");
     var uygulama = document.getElementById("uygulama");
@@ -116,16 +123,16 @@
       apple.hidden = true;
       uygulama.href = androidAdresi;
       play.href = PLAY;
-      durum.textContent = "Dirayz açılıyor. Yüklü değilse Google Play'e gideceksin.";
+      durum.textContent = p ? programYazisi : "Dirayz açılıyor. Yüklü değilse Google Play'e gideceksin.";
       yonlendir(androidAdresi);
     } else if (ios) {
       play.hidden = true;
       uygulama.href = uygulamaAdresi;
-      durum.textContent = "Dirayz yüklü değilse App Store'dan indir, sonra bağlantıya yeniden dokun.";
+      durum.textContent = p ? programYazisi : "Dirayz yüklü değilse App Store'dan indir, sonra bağlantıya yeniden dokun.";
       yonlendir(APPLE);
     } else {
       uygulama.hidden = true;
-      durum.textContent = "Sınıfa katılmak için Dirayz'ı telefonuna indir, sonra bağlantıyı telefonda aç.";
+      durum.textContent = p ? programYazisi : "Sınıfa katılmak için Dirayz'ı telefonuna indir, sonra bağlantıyı telefonda aç.";
     }
   })();
 </script>
