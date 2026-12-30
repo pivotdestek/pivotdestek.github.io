@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YKS puan hesaplama 2027: TYT, AYT ve LGS tahmini puan</title>
+<meta name="description" content="Doğru ve yanlışlarını yaz, tahmini TYT ve AYT yerleştirme puanın ve sıralaman hemen çıksın. LGS için tahmini puan ve yüzdelik dilim de burada.">
+<meta name="theme-color" content="#0B1C34">
+<link rel="canonical" href="https://dirayz.com/yks-puan-hesaplama">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dirayz">
+<meta property="og:title" content="YKS puan hesaplama 2027: TYT, AYT ve LGS tahmini puan">
+<meta property="og:description" content="Doğru ve yanlışlarını yaz, tahmini TYT ve AYT yerleştirme puanın ve sıralaman hemen çıksın. LGS için tahmini puan ve yüzdelik dilim de burada.">
+<meta property="og:url" content="https://dirayz.com/yks-puan-hesaplama">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://dirayz.com/gorseller/paylas/yks-puan-hesaplama.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230B1C34'/%3E%3Crect x='8' y='20' width='5' height='8' rx='1.5' fill='%23F8A01D'/%3E%3Crect x='15.5' y='14' width='5' height='14' rx='1.5' fill='%23F8A01D'/%3E%3Crect x='23' y='8' width='5' height='20' rx='1.5' fill='%23F8A01D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/ortak/sayfa.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dirayz","item":"https://dirayz.com/"},{"@type":"ListItem","position":2,"name":"YKS puan hesaplama","item":"https://dirayz.com/yks-puan-hesaplama"}]}</script>
+</head>
+<body class="arac">
+<header class="ust"><div class="kap ust-ic"><a class="marka" href="/" aria-label="Dirayz ana sayfa"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#F8A01D"/><rect x="8" y="20" width="5" height="8" rx="1.5" fill="#0B1C34"/><rect x="15.5" y="14" width="5" height="14" rx="1.5" fill="#0B1C34"/><rect x="23" y="8" width="5" height="20" rx="1.5" fill="#0B1C34"/></svg>DIRAYZ</a>
+<nav class="menu" id="menu" aria-label="Site"><a href="/#ozellikler">Özellikler</a><a href="/hazir-kamplar">Hazır kamplar</a><a href="/yks-puan-hesaplama">Puan hesapla</a><a href="/yazilar/">Yazılar</a><a href="/rehber/">Rehber</a><a class="dugme dugme-amber dugme-kucuk" href="/indir">Uygulamayı indir</a></nav>
+<button class="menu-dugme" id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<main>
+<div class="kapak"><div class="kap kapak-ic gorselsiz"><div><nav class="kirinti" aria-label="Neredesin"><a href="/">Dirayz</a></nav><h1>Netlerini yaz, tahminini gör.</h1><div class="cizgi-amber"></div><p>Doğru ve yanlış sayılarını gir. Hesap yazdıkça yenilenir; bu sayfadan hiçbir yere gönderilmez.</p></div></div></div>
+<div class="kap icerik"><section class="blok ozel"><div class="hesap" id="hesap"><noscript><p>Hesap için tarayıcında JavaScript açık olmalı.</p></noscript>
+<div class="secim" role="group" aria-label="Sınav"><button type="button" data-sinav="YKS" class="secili">YKS</button><button type="button" data-sinav="LGS">LGS</button></div>
+<div class="secim alanlar" role="group" aria-label="Alan"><button type="button" data-alan="SAY" class="secili">Sayısal</button><button type="button" data-alan="EA">Eşit Ağırlık</button><button type="button" data-alan="SÖZ">Sözel</button><button type="button" data-alan="DİL">Dil</button><button type="button" data-alan="TYT">Yalnız TYT</button></div>
+<div id="dersler"></div>
+<div class="diploma"><label for="diploma">Diploma notu ya da OBP</label><input id="diploma" inputmode="decimal" autocomplete="off" placeholder="80"><label class="onay"><input type="checkbox" id="yerlesti"> Geçen yıl bir programa yerleştim</label></div>
+<div class="sonuc" id="sonuc" aria-live="polite"></div><button type="button" class="temizle" id="temizle">Temizle</button></div></section><section class="blok"><div class="blok-yazi"><h2>Net nasıl hesaplanır?</h2><p>TYT, AYT ve YDT'de 4 yanlış 1 doğruyu götürür: 30 doğru, 8 yanlış → 30 − 2 = 28 net. LGS'de 3 yanlış 1 doğruyu götürür: 15 doğru, 3 yanlış → 14 net. Boş bıraktığın soru neti değiştirmez.</p></div></section>
+<section class="blok"><div class="blok-yazi"><h2>Sonuç ne kadar kesin?</h2><p>Bu bir tahmin. Hesap 2026 sınavının puanlarına göre yapılır. Her yıl sorular ve adayların başarısı değiştiği için 2027'nin puanı ve sıralaması farklı çıkar. Kesin sonucu ÖSYM ve MEB açıklar.</p></div></section>
+<section class="blok"><div class="blok-yazi"><h2>Diploma notu ne işe yarar?</h2><p>Diploma notun 5 ile çarpılır, OBP olur; OBP'nin yüzde 12'si puanına eklenir. 85 diploma notu 51 puan getirir. Geçen yıl bir programa yerleştiysen bu katkı yarıya iner. Kutuyu boş bırakırsan 80 alınır.</p></div></section>
+<section class="blok gorselli"><div class="blok-yazi"><h2>Tek denemeye değil, gidişe bak</h2><p>Aynı hesap Dirayz'da da var. Denemelerini kaydedersen netlerinin gidişini ders ders görürsün: hangi ders yükseliyor, hangisi yerinde sayıyor.</p></div><div class="tel"><img src="/gorseller/ekran/puan-hesapla.webp" alt="Dirayz Puan Hesapla ekranı: netler yazıldıkça tahmini puan ve sıralama" width="540" height="1170" loading="lazy" decoding="async"></div></section></div>
+<div class="bant"><div class="kap"><h2>Bugün başla.</h2><p>Hesap açmadan 7 gün deneyebilirsin. App Store ve Google Play'de: Dirayz.</p><a class="dugme dugme-amber" href="/indir">Dirayz'ı indir</a></div></div>
+<nav class="kap ilgili" aria-label="Devam et"><h2>Devam et</h2><ul><li><a href="/deneme-takibi"><b>Deneme takibi</b><span>Netlerin nereye gidiyor, gör.</span></a></li><li><a href="/yks-kac-gun-kaldi"><b>YKS'ye kaç gün kaldı?</b><span>TYT 19 Haziran 2027 Cumartesi, AYT ve YDT 20 Haziran 2027 Pazar.</span></a></li><li><a href="/yks-calisma-programi"><b>YKS çalışma programı</b><span>Kaç saatin varsa programın ona göre.</span></a></li></ul></nav>
+</main>
+<footer class="alt"><div class="kap"><div class="alt-ic"><div><h2>Uygulamada</h2><ul><li><a href="/kronometre">Kronometre</a></li><li><a href="/yks-calisma-programi">YKS çalışma programı</a></li><li><a href="/hazir-kamplar">Hazır kamplar</a></li><li><a href="/calisma-sinifi">Çalışma sınıfı ve Etüt</a></li><li><a href="/soru-defteri">Soru defteri</a></li><li><a href="/deneme-takibi">Deneme takibi</a></li><li><a href="/veli-ogretmen-takibi">Veli ve öğretmen takibi</a></li></ul></div><div><h2>Sınavına göre</h2><ul><li><a href="/lgs-calisma-programi">LGS çalışma programı</a></li><li><a href="/kpss-calisma-programi">KPSS çalışma programı</a></li><li><a href="/msu-calisma-programi">MSÜ çalışma programı</a></li><li><a href="/ales-calisma-programi">ALES çalışma programı</a></li><li><a href="/dgs-calisma-programi">DGS çalışma programı</a></li></ul></div><div><h2>Araçlar</h2><ul><li><a href="/yks-puan-hesaplama">YKS puan hesaplama</a></li><li><a href="/yks-kac-gun-kaldi">YKS'ye kaç gün kaldı?</a></li><li><a href="/lgs-kac-gun-kaldi">LGS'ye kaç gün kaldı?</a></li><li><a href="/kpss-kac-gun-kaldi">KPSS'ye kaç gün kaldı?</a></li><li><a href="/msu-kac-gun-kaldi">MSÜ'ye kaç gün kaldı?</a></li><li><a href="/ales-kac-gun-kaldi">ALES'e kaç gün kaldı?</a></li><li><a href="/dgs-kac-gun-kaldi">DGS'ye kaç gün kaldı?</a></li></ul></div><div><h2>Dirayz</h2><ul><li><a href="/">Ana sayfa</a></li><li><a href="/yazilar/">Yazılar</a></li><li><a href="/rehber/">Kullanım rehberi</a></li><li><a href="/indir">Uygulamayı indir</a></li><li><a href="/#gizlilik">Gizlilik Politikası</a></li><li><a href="/#kullanim">Kullanım Şartları</a></li><li><a href="mailto:destek@dirayz.com">destek@dirayz.com</a></li></ul></div></div><p class="alt-son">© 2026 Dirayz. Sınav tarihleri ÖSYM ve MEB takvimine dayanır; resmî duyuruyu esas alın.</p></div></footer>
+<script src="/ortak/sayfa.js?v=1" defer></script>
+<script src="/ortak/puan-hesabi.js?v=1" defer></script>
+<script src="/ortak/puan-sayfasi.js?v=1" defer></script>
+</body>
+</html>
