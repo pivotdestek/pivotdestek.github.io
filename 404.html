@@ -19,6 +19,8 @@
    - Bilgisayar: iki mağaza düğmesi.
   BULUT-2 (29 Aralık 2026): paylaşılan program https://dirayz.com/s/p/KOD aynı akışla
   (derecelab://s/p/KOD); yalnız başlık ve yazı farklı.
+  BULUT-7 (1 Ocak 2027): hazır kamp https://dirayz.com/s/k/ANAHTAR aynı akışla
+  (derecelab://s/k/ANAHTAR); isteğe bağlı ?dk= ve ?hiz= uygulamaya aynen gider.
   Öteki her bulunamayan adres: "Sayfa bulunamadı".
   Kaynağı ana depoda (docs/site/404.html); tests/sinif-davet.mjs sınar.
 -->
@@ -89,9 +91,21 @@
     );
     // Paylaşılan program: /s/p/KOD (6 karakter ya da okunur kod: a–z, 0–9, tire, 3–24).
     var p = m ? null : /^\/s\/p\/([a-z0-9-]{3,24})\/?$/i.exec(yol);
-    if (!m && !p) return;
-    var kod = m ? m[1] : "p/" + p[1];
-    var baslik = p ? "Arkadaşın sana programını gönderdi" : "Dirayz'da sınıfa katıl";
+    // Hazır kamp: /s/k/ANAHTAR (küçük harf, rakam, tire); akışı ve yazısı paylaşılan programınki.
+    var k = m || p ? null : /^\/s\/k\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/i.exec(yol);
+    if (k && k[1].length > 40) k = null;
+    if (!m && !p && !k) return;
+    // Kampın süresi ve hızı: yalnız rakam olan ?dk= ve ?hiz= uygulamaya gider, başka hiçbir şey gitmez.
+    function kampAyari() {
+      var sorgu = String(window.location.search || "");
+      var dk = /[?&]dk=(\d{1,4})(?:&|$)/.exec(sorgu);
+      var hiz = /[?&]hiz=([1-5])(?:&|$)/.exec(sorgu);
+      var ayar = (dk ? ["dk=" + dk[1]] : []).concat(hiz ? ["hiz=" + hiz[1]] : []);
+      return ayar.length ? "?" + ayar.join("&") : "";
+    }
+    var kod = m ? m[1] : p ? "p/" + p[1] : "k/" + k[1].toLowerCase() + kampAyari();
+    var baslik = k ? "Hazır kamplar" : p ? "Arkadaşın sana programını gönderdi" : "Dirayz'da sınıfa katıl";
+    p = p || k;
     var programYazisi = "Dirayz'ı indir, sonra bu bağlantıya yeniden dokun.";
     var ua = navigator.userAgent || "";
     var android = /Android/i.test(ua);
